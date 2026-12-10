@@ -56,6 +56,14 @@ npm run build     # production build in dist/
 The simulation in `src/sim` is deterministic and has no rendering code in it, so it is tested without a browser.
 `src/render` draws it with Three.js, and `src/data` holds the numbers for towers, enemies, waves and the shop.
 
+## Contributing
+
+Issues and pull requests are welcome. Before opening a pull request, run `npm test` and `npm run typecheck`.
+
+Pull requests here are checked by [tripline](https://tripline.decisioncircuits.com), which looks at contributor
+activity and reports as a check named `tripline`. If it flags an account, it can share that account's login with
+other projects that use it.
+
 ## Licence
 
 [MIT](LICENSE)
