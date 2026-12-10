@@ -1,0 +1,46 @@
+{
+  "_note": "Base stats at wave 1; hp is multiplied by the wave hpMult.",
+  "enemies": {
+    "swarmer": {
+      "name": "Drone",
+      "hp": 30,
+      "armor": 0,
+      "speed": 1.6,
+      "reward": 3,
+      "xp": 1,
+      "leakDamage": 1,
+      "radius": 0.18
+    },
+    "runner": {
+      "name": "Skitter",
+      "hp": 22,
+      "armor": 0,
+      "speed": 2.8,
+      "reward": 4,
+      "xp": 2,
+      "leakDamage": 1,
+      "radius": 0.15
+    },
+    "brute": {
+      "name": "Carapace",
+      "hp": 140,
+      "armor": 3,
+      "speed": 0.9,
+      "reward": 12,
+      "xp": 6,
+      "leakDamage": 3,
+      "radius": 0.32
+    },
+    "boss": {
+      "name": "Hive Sovereign",
+      "hp": 140,
+      "armor": 4,
+      "speed": 0.7,
+      "reward": 50,
+      "xp": 20,
+      "leakDamage": 5,
+      "radius": 0.55,
+      "slowFloor": 0.5
+    }
+  }
+}

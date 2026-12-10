@@ -1,0 +1,97 @@
+{
+  "_note": "Placeholder numbers; balance pass in M0. Per-level: value * (1 + perLevel*(level-1)).",
+  "maxLevel": 5,
+  "sellRefund": 0.7,
+  "towers": {
+    "arc_coil": {
+      "name": "Arc Coil",
+      "element": "lightning",
+      "cost": 60,
+      "upgradeCost": [
+        45,
+        70,
+        110,
+        160
+      ],
+      "range": 3.0,
+      "cooldown": 0.9,
+      "damage": 14,
+      "chain": 3,
+      "chainRange": 2.0,
+      "chainFalloff": 0.7,
+      "perLevel": 0.35,
+      "desc": "Lightning that chains between nearby enemies.",
+      "role": "Chain lightning",
+      "signature": "Every bolt jumps to up to 3 more enemies nearby, losing some power with each jump.",
+      "lore": "The Mk-II Electrostatic Coil stores charge in a superconducting torus and dumps it down an ionised channel the instant a Hive organism crosses its field. Hive carapace is laced with conductive minerals, so the arc never stops at one: it leaps body to body until the charge runs dry. Cheap, fast and loud — the first thing every forward base bolts to the ground."
+    },
+    "frost_spire": {
+      "name": "Cryo Projector",
+      "element": "ice",
+      "cost": 70,
+      "upgradeCost": [
+        50,
+        80,
+        120,
+        170
+      ],
+      "range": 2.5,
+      "cooldown": 1.2,
+      "damage": 6,
+      "slow": 0.45,
+      "slowDuration": 1.5,
+      "perLevel": 0.3,
+      "desc": "Pulses cold: damages and slows everything in range.",
+      "role": "Area slow",
+      "signature": "Pulses cold through everything in range: light damage, and every enemy hit is slowed.",
+      "lore": "A cryogenic projector that vents liquid-helium mist in timed pulses. Hive swarms run hot — their metabolism is their weapon — and a sudden drop of two hundred degrees turns a sprint into a stagger. It barely scratches them. It doesn't have to: everything else on the line gets more time to shoot."
+    },
+    "mortar": {
+      "name": "Thermite Mortar",
+      "element": "fire",
+      "cost": 90,
+      "upgradeCost": [
+        65,
+        100,
+        150,
+        220
+      ],
+      "range": 4.5,
+      "minRange": 1.0,
+      "cooldown": 2.2,
+      "damage": 26,
+      "splashRadius": 1.3,
+      "burnDps": 6,
+      "burnDuration": 2.5,
+      "shellSpeed": 6,
+      "perLevel": 0.35,
+      "desc": "Lobbed fire shells: splash damage and burn.",
+      "role": "Splash + burn",
+      "signature": "Lobs shells that explode on the ground: splash damage and a lingering burn. Cannot hit enemies right next to it.",
+      "lore": "The M-90 Thermite Mortar fires a shell packed with a magnesium-thermite slurry that keeps burning after impact. It was built for clearing Hive nests from orbit-scorched trenches, and it still loves a crowd: one shell, a dozen bugs, a lot of smoke. Gunners keep it back from the wall — it can't fire straight down."
+    },
+    "ballista": {
+      "name": "Mass Driver",
+      "element": "physical",
+      "cost": 50,
+      "upgradeCost": [
+        40,
+        60,
+        95,
+        140
+      ],
+      "range": 4.0,
+      "cooldown": 1.0,
+      "damage": 22,
+      "critChance": 0.15,
+      "critMult": 2.5,
+      "shredPerHit": 1,
+      "boltSpeed": 14,
+      "perLevel": 0.35,
+      "desc": "Heavy bolts: crits and shreds armor.",
+      "role": "Crit + armour shred",
+      "signature": "Heavy kinetic bolts: a chance to crit, and every hit strips armour.",
+      "lore": "A twin-rail mass driver firing tungsten flechettes the length of a forearm. Old tech, honest tech. Each bolt cracks chitin plating, so the Carapaces it hits take more from every gun after it — and a lucky shot through a joint drops them outright. The infantry call it 'the nail gun'. They mean it fondly."
+    }
+  }
+}

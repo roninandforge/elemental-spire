@@ -1,0 +1,1248 @@
+{
+  "_note": "M2 dual fusions (2026-10-31). Fuse two 4-adjacent BASE towers of different elements, both at level >= fuseMinLevel, for fuseCost gold. The result replaces the first tower (its tile), the second is removed. Fused towers level 1..maxLevel with their own upgradeCost; scaling like base towers: damage, burnDps x (1 + perLevel*(level-1)), range + 0.15*(level-1). fusion-v2 (2026-11-03): pure fusions (two of the same base tower) and data-driven 'kit' towers: an entry with `delivery` is fired by src/sim/kit.ts from its fields alone. fusion-v2 p1 (2026-11-03): `recipes3` maps \"<tier-2>+<base>\" to a tier-3 kit tower (3 elements) that costs fuseCost3 gold and one Core (GameState.cores; a boss kill drops one). A dual takes either element it lacks; a pure takes either element beside its own in the rotation. fusion-v2 p2 (2026-11-04): `apex` maps the dominant element of two tier-3 towers to {area, line} Apex ids (tier 4, all four elements, the dominant first); apexCost gold + apexCores Cores; one per run (GameState.apexBuilt). fusion-v2 p3 (2026-11-04): a tower's class is its kit `delivery`, else `classOf` (the base and pre-kit dual towers); `synergy[min(n,4)]` multiplies the damage of every tower whose class has n towers on the field. fusion-v3 p0 (2026-11-05): the fusion grade is set by the LOWER input level: Lv3 -> standard, Lv4 -> Veteran, Lv5 -> Elite; `grades[g].mult` multiplies all the tower's damage (hits, burns, ground) for life. Same type, same name plus the label.",
+  "fuseMinLevel": 3,
+  "fuseCost": 160,
+  "maxLevel": 5,
+  "recipes": {
+    "arc_coil+frost_spire": "cryo_arc",
+    "arc_coil+mortar": "plasma_mortar",
+    "arc_coil+ballista": "rail_coil",
+    "frost_spire+mortar": "thermal_lance",
+    "frost_spire+ballista": "shatter_ballista",
+    "mortar+ballista": "siege_cannon",
+    "arc_coil+arc_coil": "storm_pylon",
+    "frost_spire+frost_spire": "stasis_field",
+    "mortar+mortar": "napalm_battery",
+    "ballista+ballista": "tandem_driver"
+  },
+  "towers": {
+    "cryo_arc": {
+      "name": "Cryo Arc Pylon",
+      "elements": [
+        "lightning",
+        "ice"
+      ],
+      "upgradeCost": [
+        90,
+        140,
+        210,
+        300
+      ],
+      "range": 3.5,
+      "cooldown": 0.8,
+      "damage": 22,
+      "chain": 4,
+      "chainRange": 2.2,
+      "chainFalloff": 0.8,
+      "slow": 0.5,
+      "slowDuration": 1.5,
+      "perLevel": 0.35,
+      "desc": "Chain lightning that slows every enemy it jumps to.",
+      "role": "Chain + slow",
+      "signature": "A chain-lightning bolt that jumps to 4 more enemies and slows every one it touches.",
+      "lore": "Engineers found that a superconducting coil flash-chilled to near absolute zero throws arcs that freeze what they hit. The Cryo Arc Pylon chains supercooled lightning through a swarm, leaving a trail of slowed, frosted bodies for the rest of the line. It is the fastest way to turn a rush into a queue.",
+      "tier": 2
+    },
+    "plasma_mortar": {
+      "name": "Plasma Bombard",
+      "elements": [
+        "lightning",
+        "fire"
+      ],
+      "upgradeCost": [
+        110,
+        170,
+        250,
+        360
+      ],
+      "range": 5.0,
+      "minRange": 1.0,
+      "cooldown": 2.0,
+      "damage": 40,
+      "splashRadius": 1.4,
+      "burnDps": 8,
+      "burnDuration": 2.5,
+      "shellSpeed": 7,
+      "arcs": 3,
+      "arcRange": 2.5,
+      "arcDamage": 0.5,
+      "perLevel": 0.35,
+      "desc": "Shells that burst into arcs: after the splash, lightning jumps to up to `arcs` enemies outside it within arcRange, for arcDamage x damage each.",
+      "role": "Splash + arcing bursts",
+      "signature": "A splash-and-burn shell; on impact, lightning jumps out to up to 3 enemies just outside the blast.",
+      "lore": "The Plasma Bombard wraps a thermite charge in a magnetic bottle of ionised gas. When the shell breaks, the plasma doesn't stay put: it lashes out at anything conductive nearby. The blast clears the centre of a swarm, and the arcs hunt the stragglers on its edges.",
+      "tier": 2
+    },
+    "rail_coil": {
+      "name": "Gauss Rail",
+      "elements": [
+        "lightning",
+        "physical"
+      ],
+      "upgradeCost": [
+        100,
+        155,
+        230,
+        330
+      ],
+      "range": 7.5,
+      "cooldown": 1.6,
+      "damage": 45,
+      "pierceWidth": 0.45,
+      "shredPerHit": 1,
+      "perLevel": 0.35,
+      "desc": "Instant rail shot along a line to max range: hits every enemy within pierceWidth of the line, shreds armour.",
+      "role": "Extreme range + pierce",
+      "signature": "An instant rail shot along a line to its very long range, hitting every enemy on the line and stripping armour.",
+      "lore": "Pair a capacitor bank with a kinetic driver and you get the Gauss Rail: a slug pushed to a fraction of light speed by sequential magnetic coils. It doesn't fly to the target — it simply arrives, and so does everything behind it. Its reach is the longest of any human weapon on the field, and a column of Hive in a straight corridor is its favourite sight.",
+      "tier": 2
+    },
+    "thermal_lance": {
+      "name": "Thermal Lance",
+      "elements": [
+        "ice",
+        "fire"
+      ],
+      "upgradeCost": [
+        95,
+        150,
+        220,
+        320
+      ],
+      "range": 3.0,
+      "cooldown": 1.0,
+      "damage": 12,
+      "slow": 0.6,
+      "slowDuration": 1.5,
+      "burnDps": 10,
+      "burnDuration": 2.0,
+      "shockMult": 2.0,
+      "perLevel": 0.3,
+      "desc": "Pulse that freezes and burns everything in range; enemies already slowed AND burning take shockMult x pulse damage.",
+      "role": "Area combo damage",
+      "signature": "Pulses freeze and burn everything in range; enemies already slowed and burning take double damage.",
+      "lore": "Hive carapace can survive extreme heat, and it can survive extreme cold. It cannot survive both at once. The Thermal Lance alternates cryo and plasma in the same emitter, cracking chitin with thermal shock. Whole packs come apart around it — and the longer a swarm sits in its field, the worse it gets for them.",
+      "tier": 2
+    },
+    "shatter_ballista": {
+      "name": "Shatter Lance",
+      "elements": [
+        "ice",
+        "physical"
+      ],
+      "upgradeCost": [
+        90,
+        140,
+        210,
+        300
+      ],
+      "range": 4.5,
+      "cooldown": 0.9,
+      "damage": 30,
+      "critChance": 0.15,
+      "critMult": 3.0,
+      "shredPerHit": 2,
+      "boltSpeed": 16,
+      "slow": 0.6,
+      "slowDuration": 1.0,
+      "perLevel": 0.35,
+      "desc": "Bolts that slow; against an already-slowed target every bolt is a crit.",
+      "role": "Guaranteed crits on slowed",
+      "signature": "Bolts slow the target; against a target that is already slowed, every bolt is a critical hit.",
+      "lore": "Frozen chitin is brittle chitin. The Shatter Lance fires cryo-jacketed tungsten that chills on impact, and the next bolt into a frozen target shatters it like glass. On its own it slows; next to anything that freezes, it becomes the best single-target killer on the line.",
+      "tier": 2
+    },
+    "siege_cannon": {
+      "name": "Siege Battery",
+      "elements": [
+        "fire",
+        "physical"
+      ],
+      "upgradeCost": [
+        120,
+        185,
+        270,
+        390
+      ],
+      "range": 5.5,
+      "minRange": 1.5,
+      "cooldown": 3.0,
+      "damage": 70,
+      "splashRadius": 1.8,
+      "burnDps": 6,
+      "burnDuration": 3.0,
+      "shredPerHit": 3,
+      "shellSpeed": 5,
+      "perLevel": 0.35,
+      "desc": "Heavy shells: big splash that burns and shreds armour of everything it hits.",
+      "role": "Huge splash + shred",
+      "signature": "Very heavy shells: the biggest splash, a burn, and heavy armour shred on everything hit.",
+      "lore": "The Siege Battery is a naval gun someone bolted to a fortress. Its shells punch through the armour of everything in the blast and leave them burning, and what survives is softened up for the whole line. Slow to reload, impossible to ignore — when the Carapaces come, this is the gun the crews pray to.",
+      "tier": 2
+    },
+    "stasis_field": {
+      "tier": 2,
+      "name": "Stasis Field",
+      "elements": [
+        "ice",
+        "ice"
+      ],
+      "delivery": "pulse",
+      "upgradeCost": [
+        90,
+        140,
+        210,
+        300
+      ],
+      "range": 3.0,
+      "cooldown": 1.0,
+      "damage": 10,
+      "slow": 0.35,
+      "slowDuration": 2.0,
+      "freezeEvery": 3,
+      "freezeDuration": 1.2,
+      "perLevel": 0.3,
+      "desc": "Pulse that deeply slows everything in range; every third pulse freezes them solid (speed x0.05) for freezeDuration.",
+      "role": "Deep slow + freeze",
+      "signature": "A pulse that slows everything in range to a crawl, and every third pulse freezes them solid.",
+      "lore": "Two cryo projectors phase-locked on one emitter stop fighting each other's frost and start stacking it. The Stasis Field doesn't chill a swarm, it stalls it: every third cycle the field peaks and the Hive simply stops moving. What it holds still, everything else on the line gets to hit."
+    },
+    "storm_pylon": {
+      "tier": 2,
+      "name": "Storm Pylon",
+      "elements": [
+        "lightning",
+        "lightning"
+      ],
+      "delivery": "chain",
+      "upgradeCost": [
+        100,
+        155,
+        230,
+        330
+      ],
+      "range": 3.5,
+      "cooldown": 0.8,
+      "damage": 24,
+      "chain": 6,
+      "chainRange": 2.4,
+      "chainFalloff": 0.9,
+      "perLevel": 0.35,
+      "desc": "Chain lightning that jumps to 6 more enemies and loses only 10% per jump.",
+      "role": "Long chain",
+      "signature": "Chain lightning that jumps to 6 more enemies, losing only a tenth of its damage per jump.",
+      "lore": "Wire two Arc Coils into one capacitor stack and the discharge stops looking for ground. The Storm Pylon's bolts keep finding the next body, and the next, with barely any loss. Against a packed swarm it doesn't fire at a target so much as through a crowd."
+    },
+    "napalm_battery": {
+      "tier": 2,
+      "name": "Napalm Battery",
+      "elements": [
+        "fire",
+        "fire"
+      ],
+      "delivery": "shell",
+      "upgradeCost": [
+        110,
+        170,
+        250,
+        360
+      ],
+      "range": 5.0,
+      "minRange": 1.0,
+      "cooldown": 2.2,
+      "damage": 34,
+      "splashRadius": 1.4,
+      "burnDps": 8,
+      "burnDuration": 2.5,
+      "shellSpeed": 6,
+      "groundDps": 14,
+      "groundDuration": 3.0,
+      "groundRadius": 1.2,
+      "perLevel": 0.35,
+      "desc": "Splash shells that burn, then leave the ground burning for groundDuration: every enemy standing in it keeps a groundDps burn.",
+      "role": "Splash + burning ground",
+      "signature": "A splash-and-burn shell that leaves the ground on fire for 3 seconds; anything that walks through it burns.",
+      "lore": "Double the thermite and the charge stops burning out on impact. The Napalm Battery's shells splash a gel that keeps burning on the deck, so the Hive behind the first wave walks straight into the fire. Put it over a choke point and the path itself becomes the weapon."
+    },
+    "tandem_driver": {
+      "tier": 2,
+      "name": "Tandem Driver",
+      "elements": [
+        "physical",
+        "physical"
+      ],
+      "delivery": "bolt",
+      "upgradeCost": [
+        100,
+        155,
+        230,
+        330
+      ],
+      "range": 5.5,
+      "cooldown": 2.4,
+      "damage": 110,
+      "critChance": 0.15,
+      "critMult": 2.5,
+      "pierce": true,
+      "boltSpeed": 18,
+      "perLevel": 0.35,
+      "desc": "A slow, enormous slug that ignores armour completely.",
+      "role": "Armour-piercing heavy",
+      "signature": "A slow, huge shot that ignores armour completely.",
+      "lore": "Two mass drivers in series make one very patient gun. The Tandem Driver takes its time, then puts a slug through a Carapace as if the plating were never there. It is the answer when the Hive stops sending bodies and starts sending armour."
+    },
+    "tempest_array": {
+      "name": "Tempest Array",
+      "tier": 3,
+      "elements": [
+        "lightning",
+        "ice",
+        "fire"
+      ],
+      "delivery": "chain",
+      "range": 4.0,
+      "cooldown": 0.8,
+      "damage": 40,
+      "chain": 6,
+      "chainRange": 2.4,
+      "chainFalloff": 0.85,
+      "slow": 0.5,
+      "slowDuration": 1.5,
+      "burnDps": 12,
+      "burnDuration": 2.0,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A frost chain that leaves every link burning.",
+      "role": "Chain crowd burner",
+      "signature": "A frost chain that leaves every link burning.",
+      "lore": "Thermite packed into a cryo-arc lattice. The chain jumps cold and lands hot; the Hive files in frozen and leaves on fire."
+    },
+    "glacier_lance": {
+      "name": "Glacier Lance",
+      "tier": 3,
+      "elements": [
+        "lightning",
+        "ice",
+        "physical"
+      ],
+      "delivery": "rail",
+      "range": 7.5,
+      "cooldown": 1.5,
+      "damage": 70,
+      "pierceWidth": 0.5,
+      "slow": 0.55,
+      "slowDuration": 1.5,
+      "shredPerHit": 2,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A rail of ice through the whole column; everything on it slows and sheds plate.",
+      "role": "Piercing slow line",
+      "signature": "A rail of ice through the whole column; everything on it slows and sheds plate.",
+      "lore": "A mass driver coil wrapped in cryo-arc windings. One shot, one column, every body on the line slowed and stripped."
+    },
+    "ion_storm_battery": {
+      "name": "Ion Storm Battery",
+      "tier": 3,
+      "elements": [
+        "lightning",
+        "fire",
+        "ice"
+      ],
+      "delivery": "shell",
+      "range": 5.5,
+      "minRange": 1.0,
+      "cooldown": 2.0,
+      "damage": 70,
+      "splashRadius": 1.6,
+      "burnDps": 12,
+      "burnDuration": 2.5,
+      "slow": 0.6,
+      "slowDuration": 1.5,
+      "shellSpeed": 7,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A plasma shell whose splash burns and slows at once.",
+      "role": "Splash burn-and-slow",
+      "signature": "A plasma shell whose splash burns and slows at once.",
+      "lore": "The plasma mortar fed a cryo projector. The shell bursts into an ion storm that scalds and chills in the same breath."
+    },
+    "starbreak_cannon": {
+      "name": "Starbreak Cannon",
+      "tier": 3,
+      "elements": [
+        "lightning",
+        "fire",
+        "physical"
+      ],
+      "delivery": "shell",
+      "range": 5.5,
+      "minRange": 1.0,
+      "cooldown": 2.2,
+      "damage": 80,
+      "splashRadius": 1.6,
+      "burnDps": 10,
+      "burnDuration": 2.5,
+      "critChance": 0.2,
+      "critMult": 2.5,
+      "shredPerHit": 2,
+      "shellSpeed": 7,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A plasma shell that crits and strips armour across its splash.",
+      "role": "Heavy crit splash",
+      "signature": "A plasma shell that crits and strips armour across its splash.",
+      "lore": "A mass driver breech on a plasma mortar. The shell arrives as a slug, breaks as a star, and the plating around it goes with it."
+    },
+    "cryo_railgun": {
+      "name": "Cryo Railgun",
+      "tier": 3,
+      "elements": [
+        "lightning",
+        "physical",
+        "ice"
+      ],
+      "delivery": "rail",
+      "range": 8.0,
+      "cooldown": 1.5,
+      "damage": 75,
+      "pierceWidth": 0.5,
+      "shredPerHit": 1,
+      "slow": 0.5,
+      "slowDuration": 1.5,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A full-range rail that slows everything it passes through.",
+      "role": "Piercing slow rail",
+      "signature": "A full-range rail that slows everything it passes through.",
+      "lore": "A rail coil chilled to the point the air cracks. The line it draws is white, and everything on it moves at half speed afterwards."
+    },
+    "thermal_rail": {
+      "name": "Thermal Rail",
+      "tier": 3,
+      "elements": [
+        "lightning",
+        "physical",
+        "fire"
+      ],
+      "delivery": "rail",
+      "range": 8.0,
+      "cooldown": 1.5,
+      "damage": 75,
+      "pierceWidth": 0.5,
+      "shredPerHit": 2,
+      "burnDps": 12,
+      "burnDuration": 2.5,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A full-range rail that sets its whole column burning.",
+      "role": "Piercing burn rail",
+      "signature": "A full-range rail that sets its whole column burning.",
+      "lore": "Thermite in the rail channel. The shot is a bar of fire the width of a corridor; the column it crosses keeps burning."
+    },
+    "flux_reactor": {
+      "name": "Flux Reactor",
+      "tier": 3,
+      "elements": [
+        "ice",
+        "fire",
+        "lightning"
+      ],
+      "delivery": "pulse",
+      "range": 3.5,
+      "cooldown": 0.9,
+      "damage": 22,
+      "slow": 0.55,
+      "slowDuration": 1.5,
+      "burnDps": 14,
+      "burnDuration": 2.0,
+      "shockMult": 2.5,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "An aura that slows, burns, and doubles its damage on anything doing both.",
+      "role": "Shock aura",
+      "signature": "An aura that slows, burns, and doubles its damage on anything doing both.",
+      "lore": "An arc coil driven through a thermal lance. The field around it flickers between frost and flame, and anything caught in both takes the shock."
+    },
+    "immolator": {
+      "name": "Immolator",
+      "tier": 3,
+      "elements": [
+        "ice",
+        "fire",
+        "physical"
+      ],
+      "delivery": "pulse",
+      "range": 3.5,
+      "cooldown": 0.9,
+      "damage": 24,
+      "slow": 0.6,
+      "slowDuration": 1.5,
+      "burnDps": 14,
+      "burnDuration": 2.0,
+      "critChance": 0.1,
+      "critMult": 2.5,
+      "critOnSlow": true,
+      "shredPerHit": 1,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A burning aura whose every hit on a slowed target is a crit.",
+      "role": "Crit burn aura",
+      "signature": "A burning aura whose every hit on a slowed target is a crit.",
+      "lore": "Flechettes in the lance field. Slowed bodies cannot dodge them; the aura simply lands every hit where the plating is thinnest."
+    },
+    "hailstorm_driver": {
+      "name": "Hailstorm Driver",
+      "tier": 3,
+      "elements": [
+        "ice",
+        "physical",
+        "lightning"
+      ],
+      "delivery": "bolt",
+      "range": 5.0,
+      "cooldown": 0.6,
+      "damage": 40,
+      "critChance": 0.2,
+      "critMult": 3.0,
+      "critOnSlow": true,
+      "shredPerHit": 2,
+      "slow": 0.6,
+      "slowDuration": 1.0,
+      "boltSpeed": 18,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A rapid bolt that always crits a slowed target and slows the rest.",
+      "role": "Fast crit bolts",
+      "signature": "A rapid bolt that always crits a slowed target and slows the rest.",
+      "lore": "An arc coil spins the shatter ballista's magazine faster than its gunners can count. Hail, in the Hive's experience, that cracks shell."
+    },
+    "permafrost_mortar": {
+      "name": "Permafrost Mortar",
+      "tier": 3,
+      "elements": [
+        "ice",
+        "physical",
+        "fire"
+      ],
+      "delivery": "shell",
+      "range": 5.5,
+      "minRange": 1.0,
+      "cooldown": 2.0,
+      "damage": 70,
+      "splashRadius": 1.5,
+      "slow": 0.55,
+      "slowDuration": 1.5,
+      "burnDps": 8,
+      "burnDuration": 2.0,
+      "critChance": 0.15,
+      "critMult": 3.0,
+      "critOnSlow": true,
+      "shredPerHit": 2,
+      "shellSpeed": 6,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A shell that slows its splash and crits every slowed body in it.",
+      "role": "Freezing crit splash",
+      "signature": "A shell that slows its splash and crits every slowed body in it.",
+      "lore": "A thermite shell with a shatter core. The burst freezes the ground it lands on and the second it lands on breaks whatever is standing there."
+    },
+    "thunderhead_cannon": {
+      "name": "Thunderhead Cannon",
+      "tier": 3,
+      "elements": [
+        "fire",
+        "physical",
+        "lightning"
+      ],
+      "delivery": "shell",
+      "range": 6.0,
+      "minRange": 1.5,
+      "cooldown": 3.0,
+      "damage": 140,
+      "splashRadius": 2.0,
+      "burnDps": 8,
+      "burnDuration": 3.0,
+      "shredPerHit": 4,
+      "shellSpeed": 5,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "The biggest shell on the line; the splash strips armour and burns.",
+      "role": "Heaviest splash",
+      "signature": "The biggest shell on the line; the splash strips armour and burns.",
+      "lore": "A siege cannon with an arc coil for a firing pin. Nothing arrives faster; nothing arrives heavier. The crater is the point."
+    },
+    "avalanche_cannon": {
+      "name": "Avalanche Cannon",
+      "tier": 3,
+      "elements": [
+        "fire",
+        "physical",
+        "ice"
+      ],
+      "delivery": "shell",
+      "range": 6.0,
+      "minRange": 1.5,
+      "cooldown": 3.0,
+      "damage": 120,
+      "splashRadius": 2.0,
+      "slow": 0.5,
+      "slowDuration": 2.0,
+      "freezeEvery": 3,
+      "freezeDuration": 1.2,
+      "shredPerHit": 3,
+      "burnDps": 6,
+      "burnDuration": 3.0,
+      "shellSpeed": 5,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A siege shell whose splash slows and freezes every third volley.",
+      "role": "Freezing siege",
+      "signature": "A siege shell whose splash slows and freezes every third volley.",
+      "lore": "The siege cannon's shell packed around a cryo core. The third one in a row does not splash so much as stop the lane."
+    },
+    "blizzard_pylon": {
+      "name": "Blizzard Pylon",
+      "tier": 3,
+      "elements": [
+        "lightning",
+        "lightning",
+        "ice"
+      ],
+      "delivery": "chain",
+      "range": 4.0,
+      "cooldown": 0.8,
+      "damage": 40,
+      "chain": 8,
+      "chainRange": 2.6,
+      "chainFalloff": 0.9,
+      "slow": 0.55,
+      "slowDuration": 1.5,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A storm chain of eight jumps that slows every link.",
+      "role": "Long slowing chain",
+      "signature": "A storm chain of eight jumps that slows every link.",
+      "lore": "A storm pylon with ice in its windings. The chain crawls through the whole wave and the wave crawls after it."
+    },
+    "lance_pylon": {
+      "name": "Lance Pylon",
+      "tier": 3,
+      "elements": [
+        "lightning",
+        "lightning",
+        "physical"
+      ],
+      "delivery": "chain",
+      "range": 4.0,
+      "cooldown": 0.8,
+      "damage": 42,
+      "chain": 7,
+      "chainRange": 2.6,
+      "chainFalloff": 0.9,
+      "critChance": 0.2,
+      "critMult": 2.5,
+      "shredPerHit": 2,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A storm chain that crits and strips plate on every jump.",
+      "role": "Shredding crit chain",
+      "signature": "A storm chain that crits and strips plate on every jump.",
+      "lore": "Flechette rods ride the storm pylon's arc. Each jump carries a sliver of mass driver, and each sliver finds a seam."
+    },
+    "null_field": {
+      "name": "Null Field",
+      "tier": 3,
+      "elements": [
+        "ice",
+        "ice",
+        "lightning"
+      ],
+      "delivery": "pulse",
+      "range": 3.5,
+      "cooldown": 1.0,
+      "damage": 20,
+      "slow": 0.3,
+      "slowDuration": 2.0,
+      "freezeEvery": 2,
+      "freezeDuration": 1.2,
+      "shockMult": 1.5,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A stasis field that freezes every second pulse and shocks slowed bodies.",
+      "role": "Freezing shock aura",
+      "signature": "A stasis field that freezes every second pulse and shocks slowed bodies.",
+      "lore": "An arc coil grounded through a stasis field. Half the time the lane is frozen; the other half it is learning why."
+    },
+    "thermal_shock_field": {
+      "name": "Thermal Shock Field",
+      "tier": 3,
+      "elements": [
+        "ice",
+        "ice",
+        "fire"
+      ],
+      "delivery": "pulse",
+      "range": 3.5,
+      "cooldown": 1.0,
+      "damage": 20,
+      "slow": 0.35,
+      "slowDuration": 2.0,
+      "freezeEvery": 3,
+      "freezeDuration": 1.2,
+      "burnDps": 12,
+      "burnDuration": 2.0,
+      "shockMult": 2.0,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A stasis field that burns; frozen, burning bodies take double.",
+      "role": "Freeze-and-burn aura",
+      "signature": "A stasis field that burns; frozen, burning bodies take double.",
+      "lore": "Thermite fed into a stasis field. Shell that is frozen and burning at once does what any metal does: it cracks."
+    },
+    "cinder_battery": {
+      "name": "Cinder Battery",
+      "tier": 3,
+      "elements": [
+        "fire",
+        "fire",
+        "ice"
+      ],
+      "delivery": "shell",
+      "range": 5.5,
+      "minRange": 1.0,
+      "cooldown": 2.2,
+      "damage": 55,
+      "splashRadius": 1.5,
+      "burnDps": 12,
+      "burnDuration": 2.5,
+      "slow": 0.55,
+      "slowDuration": 1.5,
+      "groundDps": 22,
+      "groundDuration": 3.5,
+      "groundRadius": 1.3,
+      "shellSpeed": 6,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "Napalm ground that also slows everything standing in it.",
+      "role": "Slowing napalm",
+      "signature": "Napalm ground that also slows everything standing in it.",
+      "lore": "A cryo charge in every napalm shell. The patch burns, the air above it freezes, and the Hive wades through both."
+    },
+    "inferno_cannon": {
+      "name": "Inferno Cannon",
+      "tier": 3,
+      "elements": [
+        "fire",
+        "fire",
+        "physical"
+      ],
+      "delivery": "shell",
+      "range": 5.5,
+      "minRange": 1.0,
+      "cooldown": 2.2,
+      "damage": 60,
+      "splashRadius": 1.5,
+      "burnDps": 12,
+      "burnDuration": 2.5,
+      "shredPerHit": 3,
+      "groundDps": 24,
+      "groundDuration": 3.5,
+      "groundRadius": 1.3,
+      "shellSpeed": 6,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "Napalm shells that strip armour across the splash.",
+      "role": "Shredding napalm",
+      "signature": "Napalm shells that strip armour across the splash.",
+      "lore": "A napalm battery with a mass driver breech. The shell lands as shrapnel and burns as a lake; the plating does not survive either."
+    },
+    "meteor_driver": {
+      "name": "Meteor Driver",
+      "tier": 3,
+      "elements": [
+        "physical",
+        "physical",
+        "fire"
+      ],
+      "delivery": "bolt",
+      "range": 6.0,
+      "cooldown": 2.4,
+      "damage": 180,
+      "critChance": 0.2,
+      "critMult": 2.5,
+      "pierce": true,
+      "burnDps": 16,
+      "burnDuration": 3.0,
+      "boltSpeed": 18,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A slow, enormous burning slug that ignores armour.",
+      "role": "Burning armour-piercer",
+      "signature": "A slow, enormous burning slug that ignores armour.",
+      "lore": "The Tandem slug coated in thermite. It goes through the plating, and what it leaves behind is on fire."
+    },
+    "ion_driver": {
+      "name": "Ion Driver",
+      "tier": 3,
+      "elements": [
+        "physical",
+        "physical",
+        "lightning"
+      ],
+      "delivery": "bolt",
+      "range": 6.0,
+      "cooldown": 2.2,
+      "damage": 170,
+      "critChance": 0.25,
+      "critMult": 2.5,
+      "pierce": true,
+      "shockMult": 2.0,
+      "boltSpeed": 20,
+      "upgradeCost": [
+        180,
+        260,
+        360,
+        500
+      ],
+      "perLevel": 0.35,
+      "desc": "A slow, enormous slug that ignores armour and shocks slowed, burning targets.",
+      "role": "Shock armour-piercer",
+      "signature": "A slow, enormous slug that ignores armour and shocks slowed, burning targets.",
+      "lore": "An arc coil along the Tandem rail. The slug arrives charged; a body that is slowed and burning when it lands takes the whole discharge."
+    },
+    "tesla_crown": {
+      "name": "Tesla Crown",
+      "tier": 4,
+      "elements": [
+        "lightning",
+        "ice",
+        "fire",
+        "physical"
+      ],
+      "delivery": "chain",
+      "range": 4.5,
+      "cooldown": 0.7,
+      "damage": 70,
+      "chain": 12,
+      "chainRange": 3.0,
+      "chainFalloff": 1.0,
+      "freezeEvery": 4,
+      "freezeDuration": 0.8,
+      "shockMult": 1.5,
+      "upgradeCost": [
+        300,
+        450,
+        650,
+        900
+      ],
+      "perLevel": 0.35,
+      "desc": "A twelve-jump chain that never weakens; every fourth volley stuns all it touches.",
+      "role": "Lane-wide chain stun",
+      "signature": "A twelve-jump chain that never weakens; every fourth volley stuns all it touches.",
+      "lore": "Four elements in one coil, and the arc it throws finds every body in the lane. The Hive learns to hate the fourth flash."
+    },
+    "ion_lance": {
+      "name": "Ion Lance",
+      "tier": 4,
+      "elements": [
+        "lightning",
+        "ice",
+        "fire",
+        "physical"
+      ],
+      "delivery": "rail",
+      "range": 9.0,
+      "cooldown": 1.2,
+      "damage": 160,
+      "pierceWidth": 0.6,
+      "shredPerHit": 3,
+      "shockMult": 3.0,
+      "slow": 0.6,
+      "slowDuration": 1.0,
+      "burnDps": 12,
+      "burnDuration": 2.0,
+      "upgradeCost": [
+        300,
+        450,
+        650,
+        900
+      ],
+      "perLevel": 0.35,
+      "desc": "A full-length rail that triples on anything slowed and burning.",
+      "role": "Shock rail",
+      "signature": "A full-length rail that triples on anything slowed and burning.",
+      "lore": "The rail sets the conditions it then punishes: the line it draws slows and burns, and the next shot finds both."
+    },
+    "absolute_zero": {
+      "name": "Absolute Zero",
+      "tier": 4,
+      "elements": [
+        "ice",
+        "lightning",
+        "fire",
+        "physical"
+      ],
+      "delivery": "pulse",
+      "range": 4.0,
+      "cooldown": 1.0,
+      "damage": 45,
+      "slow": 0.25,
+      "slowDuration": 2.0,
+      "freezeEvery": 2,
+      "freezeDuration": 2.0,
+      "shockMult": 2.0,
+      "burnDps": 10,
+      "burnDuration": 2.0,
+      "upgradeCost": [
+        300,
+        450,
+        650,
+        900
+      ],
+      "perLevel": 0.35,
+      "desc": "A pulse that freezes the whole field every other beat.",
+      "role": "Lane stop",
+      "signature": "A pulse that freezes the whole field every other beat.",
+      "lore": "Every other pulse the lane simply stops. The Hive stands frozen in its own footprints and the rest of the line does the work."
+    },
+    "glacial_spear": {
+      "name": "Glacial Spear",
+      "tier": 4,
+      "elements": [
+        "ice",
+        "lightning",
+        "fire",
+        "physical"
+      ],
+      "delivery": "rail",
+      "range": 9.0,
+      "cooldown": 1.3,
+      "damage": 140,
+      "pierceWidth": 0.6,
+      "slow": 0.3,
+      "slowDuration": 2.5,
+      "freezeEvery": 3,
+      "freezeDuration": 1.5,
+      "shredPerHit": 4,
+      "upgradeCost": [
+        300,
+        450,
+        650,
+        900
+      ],
+      "perLevel": 0.35,
+      "desc": "A rail that slows the column to a crawl and strips its plate.",
+      "role": "Freezing rail",
+      "signature": "A rail that slows the column to a crawl and strips its plate.",
+      "lore": "A rail of solid cold. Everything on the line slows to a crawl; every third shot, nothing on it moves at all."
+    },
+    "sunfall": {
+      "name": "Sunfall",
+      "tier": 4,
+      "elements": [
+        "fire",
+        "lightning",
+        "ice",
+        "physical"
+      ],
+      "delivery": "shell",
+      "range": 6.5,
+      "minRange": 1.0,
+      "cooldown": 2.6,
+      "damage": 180,
+      "splashRadius": 2.4,
+      "burnDps": 30,
+      "burnDuration": 3.0,
+      "groundDps": 45,
+      "groundDuration": 5.0,
+      "groundRadius": 2.2,
+      "shredPerHit": 3,
+      "shellSpeed": 6,
+      "upgradeCost": [
+        300,
+        450,
+        650,
+        900
+      ],
+      "perLevel": 0.35,
+      "desc": "A shell that leaves a lake of fire wide enough to swallow a wave.",
+      "role": "Burning siege",
+      "signature": "A shell that leaves a lake of fire wide enough to swallow a wave.",
+      "lore": "It does not fire so much as decide where the sun lands. The ground there burns long after the shell is forgotten."
+    },
+    "solar_lance": {
+      "name": "Solar Lance",
+      "tier": 4,
+      "elements": [
+        "fire",
+        "lightning",
+        "ice",
+        "physical"
+      ],
+      "delivery": "rail",
+      "range": 9.0,
+      "cooldown": 1.2,
+      "damage": 150,
+      "pierceWidth": 0.7,
+      "burnDps": 40,
+      "burnDuration": 3.0,
+      "shredPerHit": 3,
+      "critChance": 0.2,
+      "critMult": 2.5,
+      "upgradeCost": [
+        300,
+        450,
+        650,
+        900
+      ],
+      "perLevel": 0.35,
+      "desc": "A rail of fire whose column keeps burning hard.",
+      "role": "Burning rail",
+      "signature": "A rail of fire whose column keeps burning hard.",
+      "lore": "A line of noon drawn across the lane. Whatever it crossed is still burning when the next one comes."
+    },
+    "mountain_breaker": {
+      "name": "Mountain Breaker",
+      "tier": 4,
+      "elements": [
+        "physical",
+        "lightning",
+        "ice",
+        "fire"
+      ],
+      "delivery": "shell",
+      "range": 6.5,
+      "minRange": 1.5,
+      "cooldown": 3.0,
+      "damage": 320,
+      "splashRadius": 2.2,
+      "shredPerHit": 8,
+      "critChance": 0.2,
+      "critMult": 2.5,
+      "slow": 0.6,
+      "slowDuration": 1.5,
+      "shellSpeed": 5,
+      "upgradeCost": [
+        300,
+        450,
+        650,
+        900
+      ],
+      "perLevel": 0.35,
+      "desc": "The heaviest shell there is; its splash tears plate off everything.",
+      "role": "Armour-breaking siege",
+      "signature": "The heaviest shell there is; its splash tears plate off everything.",
+      "lore": "Built to break the Hive's heaviest. The crater is a lesson in plate: there is none left in it."
+    },
+    "godslayer": {
+      "name": "Godslayer",
+      "tier": 4,
+      "elements": [
+        "physical",
+        "lightning",
+        "ice",
+        "fire"
+      ],
+      "delivery": "bolt",
+      "range": 8.0,
+      "cooldown": 2.0,
+      "damage": 420,
+      "pierce": true,
+      "critChance": 0.3,
+      "critMult": 4.0,
+      "critOnSlow": true,
+      "shockMult": 1.5,
+      "boltSpeed": 24,
+      "upgradeCost": [
+        300,
+        450,
+        650,
+        900
+      ],
+      "perLevel": 0.35,
+      "desc": "A slug that ignores armour, crits for four times, and never loses its weight.",
+      "role": "Boss killer",
+      "signature": "A slug that ignores armour, crits for four times, and never loses its weight.",
+      "lore": "One slug, made for one target: the biggest thing in the lane. It was named for the Sovereign before the Sovereign had a name."
+    }
+  },
+  "rules": "Fuse two 4-adjacent base towers, both at level 3 or higher, for 160g: two different elements make a dual tower, two of the same tower make a pure one. The result keeps the first tower's tile, kills and damage history; the second tower is consumed. Fused towers start at level 1. Tier 3: a tier-2 tower and an adjacent base tower, both Lv3+, plus one Core (every boss drops one) fuse for 350g into a three-element tower; each tier-2 tower has two such recipes. Apex (tier 4): two adjacent tier-3 towers from different tier-2 towers, both Lv3+, plus two Cores fuse for 700g into an Apex holding all four elements. The element most common across both towers picks the family; the first tower's delivery picks the form (area: chain, shell, pulse; line: rail, bolt). The first tower keeps its tile. One Apex per run; Apex towers cannot fuse again. Apart from the Apex, there is no limit on how many fused towers you can have. Class synergy: towers that share an attack type (Arc chain, Rail, Artillery shell, Field pulse, Driver bolt) deal +6% damage with 2 on the field, +12% with 3, +20% with 4 or more. Fusion grade: fuse at Lv3 for the standard tower, both Lv4 for a Veteran (+25% damage), both Lv5 for an Elite (+50%); the lower level decides.",
+  "recipes3": {
+    "cryo_arc+mortar": "tempest_array",
+    "cryo_arc+ballista": "glacier_lance",
+    "plasma_mortar+frost_spire": "ion_storm_battery",
+    "plasma_mortar+ballista": "starbreak_cannon",
+    "rail_coil+frost_spire": "cryo_railgun",
+    "rail_coil+mortar": "thermal_rail",
+    "thermal_lance+arc_coil": "flux_reactor",
+    "thermal_lance+ballista": "immolator",
+    "shatter_ballista+arc_coil": "hailstorm_driver",
+    "shatter_ballista+mortar": "permafrost_mortar",
+    "siege_cannon+arc_coil": "thunderhead_cannon",
+    "siege_cannon+frost_spire": "avalanche_cannon",
+    "storm_pylon+frost_spire": "blizzard_pylon",
+    "storm_pylon+ballista": "lance_pylon",
+    "stasis_field+arc_coil": "null_field",
+    "stasis_field+mortar": "thermal_shock_field",
+    "napalm_battery+frost_spire": "cinder_battery",
+    "napalm_battery+ballista": "inferno_cannon",
+    "tandem_driver+mortar": "meteor_driver",
+    "tandem_driver+arc_coil": "ion_driver"
+  },
+  "fuseCost3": 350,
+  "apex": {
+    "lightning": {
+      "area": "tesla_crown",
+      "line": "ion_lance"
+    },
+    "ice": {
+      "area": "absolute_zero",
+      "line": "glacial_spear"
+    },
+    "fire": {
+      "area": "sunfall",
+      "line": "solar_lance"
+    },
+    "physical": {
+      "area": "mountain_breaker",
+      "line": "godslayer"
+    }
+  },
+  "apexCost": 700,
+  "apexCores": 2,
+  "classes": {
+    "chain": "Arc",
+    "rail": "Rail",
+    "shell": "Artillery",
+    "pulse": "Field",
+    "bolt": "Driver"
+  },
+  "classOf": {
+    "arc_coil": "chain",
+    "frost_spire": "pulse",
+    "mortar": "shell",
+    "ballista": "bolt",
+    "cryo_arc": "chain",
+    "plasma_mortar": "shell",
+    "rail_coil": "rail",
+    "thermal_lance": "pulse",
+    "shatter_ballista": "bolt",
+    "siege_cannon": "shell"
+  },
+  "synergy": [
+    1,
+    1,
+    1.06,
+    1.12,
+    1.2
+  ],
+  "grades": [
+    {
+      "name": "",
+      "mult": 1
+    },
+    {
+      "name": "Veteran",
+      "mult": 1.25
+    },
+    {
+      "name": "Elite",
+      "mult": 1.5
+    }
+  ]
+}

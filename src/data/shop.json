@@ -1,0 +1,224 @@
+{
+  "_note": "R1 shop (v1). Every number here is a tuning knob. amount = base × rarity mult; a Legendary also sets its effect flag.",
+  "slots": 3,
+  "pityAfter": 8,
+  "extraPickBase": 60,
+  "extraPickPerWave": 0.05,
+  "armourCap": 0.75,
+  "_noteExtras": "2026-11-02 (v1 requirements, decision 6): reroll, interest, stacking caps.",
+  "rerollBase": 20,
+  "rerollStep": 20,
+  "interestRate": 0.1,
+  "interestCap": 20,
+  "caps": {
+    "damage": 3,
+    "range": 0.5,
+    "rate": 1.5
+  },
+  "rarities": [
+    {
+      "id": "common",
+      "p": 0.6,
+      "mult": 1
+    },
+    {
+      "id": "uncommon",
+      "p": 0.28,
+      "mult": 2
+    },
+    {
+      "id": "rare",
+      "p": 0.11,
+      "mult": 4
+    },
+    {
+      "id": "legendary",
+      "p": 0.01,
+      "mult": 4
+    }
+  ],
+  "pool": [
+    {
+      "id": "arc_coil_damage",
+      "target": "arc_coil",
+      "stat": "damage",
+      "base": 0.05
+    },
+    {
+      "id": "arc_coil_range",
+      "target": "arc_coil",
+      "stat": "range",
+      "base": 0.04
+    },
+    {
+      "id": "arc_coil_rate",
+      "target": "arc_coil",
+      "stat": "rate",
+      "base": 0.04
+    },
+    {
+      "id": "frost_spire_damage",
+      "target": "frost_spire",
+      "stat": "damage",
+      "base": 0.05
+    },
+    {
+      "id": "frost_spire_range",
+      "target": "frost_spire",
+      "stat": "range",
+      "base": 0.04
+    },
+    {
+      "id": "frost_spire_rate",
+      "target": "frost_spire",
+      "stat": "rate",
+      "base": 0.04
+    },
+    {
+      "id": "mortar_damage",
+      "target": "mortar",
+      "stat": "damage",
+      "base": 0.05
+    },
+    {
+      "id": "mortar_range",
+      "target": "mortar",
+      "stat": "range",
+      "base": 0.04
+    },
+    {
+      "id": "mortar_rate",
+      "target": "mortar",
+      "stat": "rate",
+      "base": 0.04
+    },
+    {
+      "id": "ballista_damage",
+      "target": "ballista",
+      "stat": "damage",
+      "base": 0.05
+    },
+    {
+      "id": "ballista_range",
+      "target": "ballista",
+      "stat": "range",
+      "base": 0.04
+    },
+    {
+      "id": "ballista_rate",
+      "target": "ballista",
+      "stat": "rate",
+      "base": 0.04
+    },
+    {
+      "id": "spire_armour",
+      "target": "spire",
+      "stat": "armour",
+      "base": 0.05
+    },
+    {
+      "id": "spire_regen",
+      "target": "spire",
+      "stat": "regen",
+      "base": 1
+    },
+    {
+      "id": "spire_gold",
+      "target": "spire",
+      "stat": "goldPerWave",
+      "base": 5
+    },
+    {
+      "id": "spire_maxhp",
+      "target": "spire",
+      "stat": "maxHp",
+      "base": 2
+    }
+  ],
+  "legendaries": [
+    {
+      "id": "storm_lattice",
+      "name": "Storm Lattice",
+      "target": "arc_coil",
+      "stat": "damage",
+      "effect": "Chains to every enemy in range, damage falling 15% per jump"
+    },
+    {
+      "id": "static_field",
+      "name": "Static Field",
+      "target": "arc_coil",
+      "stat": "rate",
+      "effect": "Enemies hit are stunned for 0.3 s (once per enemy every 3 s)"
+    },
+    {
+      "id": "permafrost",
+      "name": "Permafrost",
+      "target": "frost_spire",
+      "stat": "range",
+      "effect": "Slowed enemies that die leave a 3 s slow zone"
+    },
+    {
+      "id": "shatter",
+      "name": "Shatter",
+      "target": "frost_spire",
+      "stat": "damage",
+      "effect": "Frozen enemies take double damage from Mass Driver shots"
+    },
+    {
+      "id": "napalm_creep",
+      "name": "Napalm Creep",
+      "target": "mortar",
+      "stat": "damage",
+      "effect": "Shells leave burning ground on the path for 4 s"
+    },
+    {
+      "id": "chain_reaction",
+      "name": "Chain Reaction",
+      "target": "mortar",
+      "stat": "rate",
+      "effect": "Burning enemies explode on death, splashing burn to neighbours"
+    },
+    {
+      "id": "railgun",
+      "name": "Railgun",
+      "target": "ballista",
+      "stat": "damage",
+      "effect": "Shots pierce every enemy in a line"
+    },
+    {
+      "id": "executioner",
+      "name": "Executioner",
+      "target": "ballista",
+      "stat": "rate",
+      "effect": "Hits on enemies under 15% HP kill them outright (bosses: 5%)"
+    },
+    {
+      "id": "overcharge",
+      "name": "Overcharge",
+      "target": "spire",
+      "stat": "armour",
+      "effect": "Every 10th leak is blocked; the Spire blasts every enemy within 3 tiles"
+    },
+    {
+      "id": "elemental_echo",
+      "name": "Elemental Echo",
+      "target": "spire",
+      "stat": "maxHp",
+      "effect": "The Spire turret copies the element of the last tower upgraded beside it"
+    },
+    {
+      "id": "war_economy",
+      "name": "War Economy",
+      "target": "spire",
+      "stat": "goldPerWave",
+      "effect": "Kills next to the Spire give double gold"
+    },
+    {
+      "id": "last_stand",
+      "name": "Last Stand",
+      "target": "spire",
+      "stat": "regen",
+      "effect": "The first time Spire HP falls under 20%, all towers fire 2x for 10 s"
+    }
+  ]
+}

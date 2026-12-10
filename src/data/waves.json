@@ -1,0 +1,16 @@
+{
+  "_note": "Endless. count(n)=floor(baseCount + countPerWave*(n-1) + countQuad*(n-1)^2); hpMult(n)=hpGrowth^(n-1).",
+  "baseCount": 8,
+  "countPerWave": 2.2,
+  "countQuad": 0.04,
+  "hpGrowth": 1.11,
+  "spawnInterval": 0.75,
+  "minSpawnInterval": 0.18,
+  "intervalDecay": 0.97,
+  "runnerFromWave": 3,
+  "runnerShare": 0.25,
+  "bruteFromWave": 4,
+  "bruteShare": 0.12,
+  "clearBonusBase": 20,
+  "clearBonusPerWave": 4
+}

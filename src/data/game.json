@@ -1,0 +1,18 @@
+{
+  "startGold": 150,
+  "spireHp": 25,
+  "gridWidth": 25,
+  "gridHeight": 25,
+  "pathLength": 34,
+  "rockDensity": 0.06,
+  "elementStrong": 2.0,
+  "elementWeak": 0.5,
+  "fixedDt": 0.016666666666666666,
+  "startPathLength": 14,
+  "growPerWave": 3,
+  "growUntilWave": 50,
+  "_noteGrow": "M2: the game starts with startPathLength path tiles; each cleared wave adds up to growPerWave tiles at the spawn end. pathLength stays the generator default used by tests.",
+  "wallCost": 5,
+  "wallSlow": 0.7,
+  "_noteWall": "R2: a wall costs wallCost on an open tile beside the path or planned route; an enemy on a tile beside any wall moves at wallSlow (no stacking). Refund = towers' sellRefund."
+}
