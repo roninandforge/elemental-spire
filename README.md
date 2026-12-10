@@ -8,6 +8,10 @@ towers, enemies, effects and audio are all generated in code.
 
 ## Play
 
+**Play it in your browser: https://elemental-spire.pages.dev**
+
+Or run it yourself:
+
 ```bash
 npm ci
 npm run dev
